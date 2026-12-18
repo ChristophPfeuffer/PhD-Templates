@@ -20,6 +20,11 @@
 \usepackage{expose}    % all packages and their settings
 
 \setstretch{1.3}       % line spacing 1.3
+% Page breaks: a paragraph may run onto the next page, but never leaves a
+% single line behind (at least two lines stay together on each page).
+\clubpenalty=10000 % no single first line at the bottom of a page
+\widowpenalty=10000 % no single last line at the top of a page
+\displaywidowpenalty=10000 % no single line before a displayed equation
 % scrlayer-scrpage needs head and foot at least one (stretched) line high.
 \setlength{\footheight}{\headheight}
 \reversemarginpar   % margin notes go into the (wider) left margin
