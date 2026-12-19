@@ -129,11 +129,16 @@
 % page for the linked glossary entry, so its page list includes the pages
 % where the acronym is used (only pages of the main matter, as for its own
 % uses; see \glswriteentry in main.tex).
-\renewcommand*{\glspostlinkhook}{%
+% Appended to glossaries' own post-link hook (not replacing it) and run in
+% a group, so the link itself (first use, formatting) is left untouched.
+\newcommand*{\expose@addlinkedglossary}{%
   \if@mainmatter
-    \ifglshasfield{glossary}{\glslabel}%
-      {\glsadd{\glsentryglossaryref{\glslabel}}}{}%
+    \begingroup
+      \ifglshasfield{glossary}{\glslabel}%
+        {\glsadd{\glsentryglossaryref{\glslabel}}}{}%
+    \endgroup
   \fi}
+\appto\glspostlinkhook{\expose@addlinkedglossary}
 % \defacronym{<label>}{<SHORT>}{<long form>}{<options>}: like \newacronym, but
 % with the options at the end, so every line starts with the label. Options:
 % glossary=..., or any \newacronym option; leave the last braces empty if
