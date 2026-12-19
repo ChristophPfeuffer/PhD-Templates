@@ -139,6 +139,21 @@
     \endgroup
   \fi}
 \appto\glspostlinkhook{\expose@addlinkedglossary}
+% First use of an acronym that links to a glossary entry: the long form in
+% italics, like a glossary term at its first use (APA 7), e.g.
+% "\textit{digital twin system} (DTS)". Set at \begin{document}, after the
+% acronym style from main.tex (\setacronymstyle{long-short}).
+\newcommand*{\expose@acrlong}[2]{\ifglshasfield{glossary}{#1}{\textit{#2}}{#2}}
+\AtBeginDocument{%
+  \renewcommand*{\genacrfullformat}[2]{%
+    \expose@acrlong{#1}{\glsentrylong{#1}}#2\space(\protect\firstacronymfont{\glsentryshort{#1}})}%
+  \renewcommand*{\Genacrfullformat}[2]{%
+    \expose@acrlong{#1}{\Glsentrylong{#1}}#2\space(\protect\firstacronymfont{\glsentryshort{#1}})}%
+  \renewcommand*{\genplacrfullformat}[2]{%
+    \expose@acrlong{#1}{\glsentrylongpl{#1}}#2\space(\protect\firstacronymfont{\glsentryshortpl{#1}})}%
+  \renewcommand*{\Genplacrfullformat}[2]{%
+    \expose@acrlong{#1}{\Glsentrylongpl{#1}}#2\space(\protect\firstacronymfont{\glsentryshortpl{#1}})}%
+}
 % \defacronym{<label>}{<SHORT>}{<long form>}{<options>}: like \newacronym, but
 % with the options at the end, so every line starts with the label. Options:
 % glossary=..., or any \newacronym option; leave the last braces empty if
