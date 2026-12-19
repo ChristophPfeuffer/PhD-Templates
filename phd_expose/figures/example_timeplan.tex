@@ -1,0 +1,57 @@
+% example_timeplan.tex -- EXAMPLE figure: a four-year time plan as a flow
+% diagram, black and white. Included by sections/04_Plan.tex with
+% \input{figures/example_timeplan}. Copy it and replace the content, or delete it.
+% Fixed by the doctoral programme: the milestones (expose, colloquium,
+% defence). Yours to adapt: the topics of the years and the publications;
+% the usual direction is two workshop (W), two conference (C) and two
+% journal (J) papers. Each block below shows one TikZ technique.
+\begin{tikzpicture}[
+    font=\footnotesize,
+    node distance=8mm,
+    % one style per kind of element, so the look is changed in one place
+    year/.style={draw, thick, minimum width=30mm, minimum height=14mm,
+                 align=center, text width=27mm},
+    flow/.style={-{Stealth}, thick},
+    milestone/.style={diamond, fill=black, inner sep=0pt, minimum size=2.2mm},
+    paper/.style={circle, draw, inner sep=0pt, minimum size=5mm, font=\scriptsize},
+  ]
+  % Topics of the years: adapt to your project.
+  % Nodes placed relative to each other (library positioning)
+  \node[year] (y1) {\textbf{Year 1}\\ Problem and literature};
+  \node[year, right=of y1] (y2) {\textbf{Year 2}\\ Design};
+  \node[year, right=of y2] (y3) {\textbf{Year 3}\\ Evaluation};
+  \node[year, right=of y3] (y4) {\textbf{Year 4}\\ Thesis and defence};
+
+  % Arrows between nodes (library arrows.meta)
+  \draw[flow] (y1) -- (y2);
+  \draw[flow] (y2) -- (y3);
+  \draw[flow] (y3) -- (y4);
+
+  % A feedback arrow, bent below the boxes, with a label
+  \draw[flow, dashed] (y3.south) to[bend left=35]
+    node[midway, below] {revise} (y2.south);
+
+  % A brace with a label above several nodes (library decorations.pathreplacing)
+  \draw[decorate, decoration={brace, amplitude=2mm}, thick]
+    ([yshift=7mm]y2.north west) -- ([yshift=7mm]y3.north east)
+    node[midway, above=2.5mm] {design cycle};
+
+  % Milestones (fixed): small filled diamonds at the top edge of the boxes,
+  % placed with coordinate arithmetic (library calc)
+  \foreach \n/\t/\x in {y1/Expos\'e/0.25, y2/Colloquium/0.75, y4/Defence/0.75}
+    \node[milestone, label={[font=\scriptsize]above:\t}]
+      at ($(\n.north west)!\x!(\n.north east)$) {};
+
+  % Publications (adapt): two workshop, two conference, two journal papers,
+  % each below the year it appears in, placed relative to a box (library calc)
+  \node[paper] (w1) at ($(y1.south)+(0,-19mm)$) {W1};
+  \node[paper] (w2) at ($(y2.south)+(-7mm,-19mm)$) {W2};
+  \node[paper] (c1) at ($(y2.south)+(7mm,-19mm)$) {C1};
+  \node[paper] (c2) at ($(y3.south)+(-7mm,-19mm)$) {C2};
+  \node[paper] (j1) at ($(y3.south)+(7mm,-19mm)$) {J1};
+  \node[paper] (j2) at ($(y4.south)+(0,-19mm)$) {J2};
+
+  % A dashed frame around several nodes, with a label (library fit)
+  \node[draw, dashed, rounded corners, inner sep=2mm, fit=(w1)(j2),
+        label={[font=\scriptsize]below:publications: workshop (W), conference (C), journal (J)}] {};
+\end{tikzpicture}

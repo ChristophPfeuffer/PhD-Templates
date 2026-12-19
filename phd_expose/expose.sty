@@ -49,6 +49,23 @@
 \RequirePackage{todonotes}          % \todo{...} notes in the margin
 
 % ---------------------------------------------------------------------------
+% Figures drawn in LaTeX: TikZ (todonotes above already loads it)
+% ---------------------------------------------------------------------------
+% Draw diagrams in a tikzpicture, best one figure per file in figures/,
+% included with \input{figures/<name>}. Example: figures/example_timeplan.tex.
+\RequirePackage{tikz}
+\usetikzlibrary{
+  positioning, % right=of a, below=5mm of b
+  arrows.meta, % arrow tips, e.g. -{Stealth}
+  shapes.geometric, % diamond, ellipse, trapezium, ...
+  calc, % coordinate arithmetic, e.g. ($(a)!0.5!(b)$)
+  fit, % a box around several nodes: fit=(a)(b)
+  backgrounds, % draw behind: [on background layer]
+  decorations.pathreplacing, % braces: decorate, decoration={brace}
+  patterns, % hatching, e.g. pattern=north east lines
+}
+
+% ---------------------------------------------------------------------------
 % Header and footer (KOMA-Script; configured in main.tex)
 % ---------------------------------------------------------------------------
 \RequirePackage{scrlayer-scrpage}
