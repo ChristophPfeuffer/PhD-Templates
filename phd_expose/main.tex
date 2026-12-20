@@ -28,10 +28,14 @@
 % scrlayer-scrpage needs head and foot at least one (stretched) line high.
 \setlength{\footheight}{\headheight}
 \reversemarginpar   % margin notes go into the (wider) left margin
-% Heading spacing: below a chapter title the same white space as below a
-% section title; before a \paragraph heading half the KOMA-Script default.
-\RedeclareSectionCommand[afterskip=3.1ex plus .2ex]{chapter}
-\RedeclareSectionCommand[beforeskip=.13\baselineskip plus .1\baselineskip]{paragraph}
+% Heading spacing: below chapter, section and subsection titles, and before
+% a \paragraph heading, the same white space as between two paragraphs
+% (measured). The larger heading fonts need small additions; 1sp is the
+% smallest positive value (0 would make a run-in heading).
+\RedeclareSectionCommand[afterskip=.15\baselineskip]{chapter}
+\RedeclareSectionCommand[afterskip=.06\baselineskip]{section}
+\RedeclareSectionCommand[afterskip=.03\baselineskip]{subsection}
+\RedeclareSectionCommand[beforeskip=1sp]{paragraph}
 
 \input{config}   % your settings
 
