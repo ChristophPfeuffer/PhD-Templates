@@ -99,6 +99,30 @@
   }
 }
 
+% Citation keys (with a Better BibLaTeX export of Zotero: the Zotero item
+% keys) in gray, each in its own brackets: in citations after the label,
+% and at the start of every bibliography entry; as plain text, for checking
+% sources:
+%   [see Tur37 [RMD9DVWI], p. 23]   Turing [Tur37 [RMD9DVWI]]
+%   [Tur37 [RMD9DVWI]; Knu84 [ABCD1234]]
+% Off by default; \toggletrue{zoterokeys} in config.tex switches them on.
+% Only with style=alphabetic (other styles build citations differently).
+\RequirePackage{xpatch}             % extends biblatex's macros without copying them
+\newtoggle{zoterokeys}
+\togglefalse{zoterokeys}
+\DeclareFieldFormat{expose@entrykey}{%
+  \textcolor{gray}{\footnotesize\ttfamily[\detokenize{#1}]}}
+\ifdefstring{\blx@cbxfile}{alphabetic}{%
+  % In citations: after the label, never split from it
+  \xapptobibmacro{cite}
+    {\iftoggle{zoterokeys}{\setunit{\addnbspace}\printfield[expose@entrykey]{entrykey}}{}}
+    {}{\PackageWarning{expose}{Citation keys: could not extend the cite macro}}%
+  % In the reference list: at the start of each entry
+  \xapptobibmacro{begentry}
+    {\iftoggle{zoterokeys}{\printfield[expose@entrykey]{entrykey}\setunit{\addspace}}{}}
+    {}{\PackageWarning{expose}{Citation keys: could not extend the bibliography macro}}%
+}{\PackageInfo{expose}{Citation keys need style=alphabetic; not shown}}
+
 % ---------------------------------------------------------------------------
 % Cross references and glossaries -- keep these last, in this order.
 % ---------------------------------------------------------------------------
