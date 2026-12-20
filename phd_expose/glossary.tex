@@ -8,6 +8,12 @@
 % of a sentence), an acronym as \glsentryshort{...} (printed in full in the
 % glossary); never \gls or \ac inside an entry.
 % Quotations: \enquote{...}; omissions: [\dots] (not \cdots, which is math).
+% Synonyms: an entry of its own with see={<label>} points to the main term,
+% e.g. "system evolution see evolution"; description={\nopostdesc} leaves its
+% description empty. A related term with a description of its own refers on
+% with see={[see also]<label>,<label>}. In the text, use the main term
+% (\gls{evolution}), not the synonym. The key seealso={...} exists only in
+% newer glossaries versions; [see also] inside see works in all of them.
 \newglossaryentry{digitaltwinsystem}{
   name        = {digital twin system},
   description = {A \glsentryshort{dt} together with its physical counterpart.}
@@ -26,6 +32,19 @@
   name        = {evolution},
   description = {Planned or unplanned change of a \glstext{system} over its
                  lifetime.}
+}
+% Synonym: listed in the glossary as "system evolution see evolution".
+\newglossaryentry{systemevolution}{
+  name        = {system evolution},
+  description = {\nopostdesc},
+  see         = {evolution}
+}
+% Related term with its own description: "... see also evolution & system".
+\newglossaryentry{change}{
+  name        = {change},
+  description = {A single modification of a \glstext{system}, such as an
+                 added, removed or replaced element.},
+  see         = {[see also]evolution,system}
 }
 
 % List every term above, also those not used in the text, without adding a
